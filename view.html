@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Students</title>
+</head>
+<style>
+
+   body{
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2,
+        #ff6b6b,
+        #feca57
+    );
+
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+h2{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+}
+
+table{
+    width:90%;
+    margin:20px auto;
+    border-collapse:collapse;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border-radius:15px;
+    overflow:hidden;
+}
+th{
+    background:rgba(0,0,0,0.3);
+    color:white;
+    padding:12px;
+}
+td{
+    padding:12px;
+    text-align:center;
+    color:white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background:rgba(255,255,255,0.08);
+}
+
+tr:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.back-btn {
+    display: block;
+    width: 150px;
+    margin: 20px auto;
+    padding: 10px;
+    text-align: center;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background-color: #45a049;
+}
+button{
+    border:none;
+    padding:8px 12px;
+    margin:2px;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+}
+
+button:first-child{
+    background:#0f0e0e;
+}
+
+button:last-child{
+    background:#0f0e0e;
+}
+
+button:hover{
+    opacity:0.8;
+}
+#searchBox{
+
+    width:350px;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:25px;
+
+    outline:none;
+
+    font-size:16px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
+}
+</style>
+<body>
+
+<h2>Registered Students</h2>
+<br>
+<center>
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="🔍 Search by Name or Roll No"
+        onkeyup="searchStudent()">
+</center>
+
+<br>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Roll No</th>
+            <th>Department</th>
+            <th>Contact No</th>
+            <th>Event</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+<a href="index.html" class="back-btn">
+    Back to Registration
+</a>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [];
+let table = document.getElementById("tableBody");
+
+// Display students
+function displayStudents(data) {
+    table.innerHTML = "";
+
+    data.forEach((student) => {
+
+        let originalIndex = students.indexOf(student);
+
+        table.innerHTML += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.roll}</td>
+            <td>${student.dept}</td>
+            <td>${student.phone}</td>
+            <td>${student.event}</td>
+            <td>
+                <button onclick="editStudent(${originalIndex})">Edit</button>
+                <button onclick="deleteStudent(${originalIndex})">Delete</button>
+            </td>
+        </tr>`;
+    });
+}
+
+// Show all students when page opens
+displayStudents(students);
+
+// Search Function
+function searchStudent() {
+
+    let value = document.getElementById("searchBox").value.toLowerCase();
+
+    let filteredStudents = students.filter(function(student){
+
+        return (
+            student.name.toLowerCase().includes(value) ||
+            student.roll.toLowerCase().includes(value)
+        );
+
+    });
+
+    displayStudents(filteredStudents);
+}
+
+// Delete Function
+function deleteStudent(index){
+
+    if(confirm("Delete this registration?")){
+
+        students.splice(index,1);
+
+        localStorage.setItem(
+            "students",
+            JSON.stringify(students)
+        );
+
+        displayStudents(students);
+    }
+}
+
+// Edit Function
+function editStudent(index){
+
+    localStorage.setItem("editIndex", index);
+
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>    

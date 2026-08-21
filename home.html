@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Event Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{ min-height:100vh; 
+    background:linear-gradient(
+         135deg,
+          #667eea,
+           #764ba2,
+            #ff6b6b,
+             #feca57 );
+              background-size:400% 400%;
+               animation:bg 10s infinite;
+             }
+
+
+@keyframes bg{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+.navbar{
+
+    width:100%;
+    padding:20px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.2);
+
+}
+.logo{
+
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+
+}
+.navbar a{
+
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:17px;
+
+}
+
+
+
+.navbar a:hover{
+
+    color:#feca57;
+
+}
+.container{
+
+    height:80vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+}
+.card{
+
+    width:520px;
+
+    padding:45px;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.4);
+
+    color:white;
+
+}
+
+
+.card h1{
+
+    font-size:35px;
+    margin-bottom:20px;
+
+}
+
+
+
+.card p{
+
+    font-size:18px;
+    margin-bottom:30px;
+
+}
+.buttons a{
+
+    display:inline-block;
+
+    width:180px;
+
+    padding:15px;
+
+    margin:10px;
+
+    border-radius:15px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:18px;
+
+    background:#00c853;
+
+    transition:0.3s;
+
+}
+.buttons a:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+
+}
+.login{
+
+    background:#2196f3 !important;
+
+}
+
+
+.help{
+
+    background:#ff9800 !important;
+
+}
+.about{
+
+    background:#9c27b0 !important;
+
+}
+footer{
+
+    text-align:center;
+
+    color:white;
+
+    padding:15px;
+
+}
+#clock{
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    background:rgba(255,255,255,0.2);
+
+    padding:10px 15px;
+
+    border-radius:10px;
+
+}
+#currentDate{
+
+    text-align:center;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    margin-top:20px;
+
+    text-shadow:2px 2px 5px black;
+
+}
+</style>
+
+</head>
+<body>
+<nav class="navbar">
+
+<div class="logo">
+🎓 EventHub
+</div>
+
+
+<div>
+
+<a href="home.html">Home</a>
+
+<a href="index.html">Dashboard</a>
+
+<a href="login.html">Login</a>
+
+<a href="help.html">Help</a>
+
+<a href="about.html">About</a>
+
+
+</div>
+<div id="clock"></div>
+
+</nav>
+
+<div id="currentDate"></div>
+
+<div class="container">
+
+
+<div class="card">
+
+
+<h1>
+Welcome to College Event Management
+</h1>
+
+
+<p>
+Manage college events, registrations and student details easily.
+</p>
+
+
+
+<div class="buttons">
+
+
+<a href="index.html">
+Dashboard
+</a>
+
+
+<a href="login.html" class="login">
+Login
+</a>
+
+
+<a href="help.html" class="help">
+Help
+</a>
+
+
+<a href="about.html" class="about">
+About
+</a>
+
+
+</div>
+</div>
+</div>
+
+<footer>
+
+© 2026 College Event Management System
+
+</footer>
+<script>
+
+function updateClock(){
+
+    let now = new Date();
+
+    let time = now.toLocaleTimeString();
+
+    document.getElementById("clock").innerHTML = "🕒 " + time;
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+</script>
+<script>
+
+const today = new Date();
+
+const options = {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric"
+};
+
+document.getElementById("currentDate").innerHTML =
+"📅 " + today.toLocaleDateString("en-IN", options);
+
+</script>
+
+
+</body>
+</html>

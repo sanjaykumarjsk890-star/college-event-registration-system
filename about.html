@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About - College Event Management</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2,
+    #ff6b6b,
+    #feca57);
+
+    background-size:400% 400%;
+
+    animation:bg 10s infinite;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+@keyframes bg{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+.card{
+
+    width:700px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    text-align:center;
+
+    color:white;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+}
+
+h1{
+
+    font-size:35px;
+
+    margin-bottom:20px;
+
+}
+
+p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    margin-bottom:15px;
+
+}
+
+.btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:14px 35px;
+
+    background:#00c853;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:15px;
+
+    font-size:18px;
+
+    transition:0.3s;
+
+}
+
+.btn:hover{
+
+    background:#00a844;
+
+    transform:scale(1.08);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎓 About Our Web Page</h1>
+
+<p>
+The College Event Management System is designed to simplify the process of organizing and managing college events efficiently.
+</p>
+
+<p>
+Students can register for events, view event details, and access important updates through an easy-to-use web application.
+</p>
+
+<p>
+This project is developed using <b>HTML</b>, <b>CSS</b>, and <b>JavaScript</b> with a modern and user-friendly interface.
+</p>
+
+<a href="home.html" class="btn">🏠 Back to Home</a>
+
+</div>
+
+</body>
+</html>

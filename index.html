@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Event</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+       body{
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2,
+        #ff6b6b,
+        #feca57
+    );
+
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+     width:420px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:white;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#00c853;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00a844;
+}
+
+.view-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#2196f3;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    margin-top:10px;
+    font-size:16px;
+}
+.view-btn:hover{
+    background:#1976d2;
+}
+.back-btn{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    background:#fb0d0d;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    margin-top:10px;
+    font-size:16px;
+}
+.back-btn:hover{
+    background:#d21919;
+}
+   
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>College Event Registration</h2>
+
+    <form id="eventForm">
+        <input type="text" id="name" placeholder="Student Name" required>
+        <input type="text" id="roll" placeholder="Roll Number" required>
+        <input type="text" id="dept" placeholder="Department" required>
+        <input type="tel" id="phone" placeholder="Contact Number" maxlength="10" required>
+
+        <select id="event" required>
+            <option value="">Select Event</option>
+            <option>Hackathon</option>
+            <option>Paper Presentation</option>
+            <option>Quiz Competition</option>
+            <option>Debugging</option>
+            <option>Project Expo</option>
+            <option>Prompt Croft</option>
+        </select>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <a href="view.html" class="view-btn">
+    View Registrations
+</a>
+<a href="home.html" class="back-btn">Back</a>
+</div>
+
+<script>
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+let editIndex = localStorage.getItem("editIndex");
+
+if (document.referrer === "") {
+    localStorage.removeItem("editIndex");
+    editIndex = null;
+}
+
+if (editIndex !== null && students[editIndex]) {
+
+    let student = students[editIndex];
+
+    document.getElementById("name").value = student.name;
+    document.getElementById("roll").value = student.roll;
+    document.getElementById("dept").value = student.dept;
+    document.getElementById("phone").value = student.phone;
+    document.getElementById("event").value = student.event;
+
+    document.querySelector("button").innerText = "Update Registration";
+}
+
+document.getElementById("eventForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let student = {
+
+        name: document.getElementById("name").value,
+        roll: document.getElementById("roll").value,
+        dept: document.getElementById("dept").value,
+        phone: document.getElementById("phone").value,
+        event: document.getElementById("event").value
+
+    };
+
+    if(editIndex !== null){
+
+        students[editIndex] = student;
+
+        localStorage.removeItem("editIndex");
+
+        alert("Registration Updated Successfully!");
+
+    }else{
+
+        students.push(student);
+
+        alert("Registration Successful!");
+    }
+
+    localStorage.setItem(
+        "students",
+        JSON.stringify(students)
+    );
+
+    document.getElementById("eventForm").reset();
+
+    window.location.href = "view.html";
+
+});
+</script>
+
+</body>
+</html>
